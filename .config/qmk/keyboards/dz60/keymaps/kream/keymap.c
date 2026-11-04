@@ -21,7 +21,7 @@ void toggle_kana(keyrecord_t *record) {
     if (detected_os == OS_WINDOWS) {
         SEND_STRING(SS_LALT("`"));
     } else if (detected_os == OS_LINUX) {
-        tap_code16(LCTL(RSFT(KC_SCRL)));
+        tap_code16(LGUI(KC_SCRL));
     } else if (detected_os == OS_MACOS) {
         tap_code(KC_CAPS);
     }
