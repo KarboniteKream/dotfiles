@@ -1,3 +1,5 @@
 .git-dotfiles/
+.gitconfig.local
+.ssh/config.local
 .ssh/id_*
 .zsh_history

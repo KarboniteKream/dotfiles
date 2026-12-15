@@ -1,9 +1,16 @@
 #!/usr/bin/env bash
 
+set -euo pipefail
+
+if [[ "$OSTYPE" != "darwin"* ]]; then
+  echo "This script is only supported on macOS." >&2
+  exit 1
+fi
+
 # TODO: Run brew ... here.
 
 # Screenshots.
-mkdir ~/Pictures/Screenshots
+mkdir -p ~/Pictures/Screenshots
 defaults write com.apple.screencapture location ~/Pictures/Screenshots
 defaults write com.apple.screencapture name "Screenshot"
 defaults write com.apple.screencapture disable-shadow -bool true
@@ -25,8 +32,11 @@ defaults write -g NSNavPanelExpandedStateForSaveMode2 -bool true
 defaults write com.apple.desktopservices DSDontWriteNetworkStores -bool true
 defaults write com.apple.desktopservices DSDontWriteUSBStores -bool true
 defaults write com.apple.finder ShowPathbar -bool true
-defaults write com.apple.PowerChime ChimeOnAllHardware -bool true
-open /System/Library/CoreServices/PowerChime.app
+
+if [[ "$(uname -m)" == "x86_64" && -d "/System/Library/CoreServices/PowerChime.app" ]]; then
+  defaults write com.apple.PowerChime ChimeOnAllHardware -bool true
+  open /System/Library/CoreServices/PowerChime.app
+fi
 
 # ForkLift.
 # defaults write -g NSFileViewer -string com.binarynights.ForkLift-3;
@@ -52,5 +62,5 @@ killall Finder
 # Visual Studio Code
 mkdir -p "$HOME/Library/Application Support/Code/User"
 cd "$HOME/Library/Application Support/Code/User"
-ln -s "$HOME/.config/Code/User/keybindings.json" keybindings.json
-ln -s "$HOME/.config/Code/User/settings.json" settings.json
+ln -sf "$HOME/.config/Code/User/keybindings.json" keybindings.json
+ln -sf "$HOME/.config/Code/User/settings.json" settings.json

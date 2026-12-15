@@ -1,0 +1,12 @@
+#!/bin/sh
+
+set -eu
+
+if [ -x "/opt/homebrew/bin/pinentry-mac" ]; then
+  exec "/opt/homebrew/bin/pinentry-mac" "$@"
+elif [ -x "/usr/bin/pinentry" ]; then
+  exec "/usr/bin/pinentry" "$@"
+else
+  echo "gpg-pinentry: no pinentry program found" >&2
+  exit 1
+fi

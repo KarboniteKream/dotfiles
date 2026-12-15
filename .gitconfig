@@ -5,7 +5,6 @@
 
 [core]
     editor = vim
-    excludesFile = ~/.gitignore-global
     autocrlf = input
     pager = delta
 
@@ -33,3 +32,6 @@
 [advice]
     statusHints = false
     skippedCherryPicks = false
+
+[include]
+    path = ~/.gitconfig.local

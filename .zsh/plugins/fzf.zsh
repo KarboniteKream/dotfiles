@@ -18,6 +18,8 @@ if [[ -f "/usr/share/fzf/shell/key-bindings.zsh" ]]; then
   source "/usr/share/fzf/shell/key-bindings.zsh"
 elif [[ -f "/opt/homebrew/opt/fzf/shell/key-bindings.zsh" ]]; then
   source "/opt/homebrew/opt/fzf/shell/key-bindings.zsh"
+elif [[ -f "/usr/share/doc/fzf/examples/key-bindings.zsh" ]]; then
+  source "/usr/share/doc/fzf/examples/key-bindings.zsh"
 else
   print -u2 "Unable to locate fzf key bindings."
   return 1

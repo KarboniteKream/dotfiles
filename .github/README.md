@@ -6,7 +6,7 @@ This setup is based on [this blog post by Atlassian](https://developer.atlassian
 
 ```bash
 function dotfiles() {
-  git --git-dir=$HOME/.git-dotfiles --work-tree=$HOME $@
+  git --git-dir=$HOME/.git-dotfiles --work-tree=$HOME "$@"
 }
 
 git clone --bare git@github.com:KarboniteKream/dotfiles.git $HOME/.git-dotfiles
@@ -14,7 +14,7 @@ dotfiles checkout
 dotfiles submodule update --init
 dotfiles config status.showUntrackedFiles no
 
-ln -s ~/.zsh/external/base16-shell/scripts/base16-atelier-forest.sh .base16_theme
+ln -sf "$HOME/.zsh/external/base16-shell/scripts/base16-atelier-forest.sh" "$HOME/.base16_theme"
 ```
 
 ## Submodules
