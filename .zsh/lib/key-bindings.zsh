@@ -43,14 +43,15 @@ __bind_key '\eb' backward-word
 __bind_key '\ef' forward-word
 
 # Character deletion with Backspace and Delete.
-__bind_key '^?' backward-delete-char
+bindkey -M emacs '^?' backward-delete-char
+bindkey -M viins '^?' backward-delete-char
 __bind_key "${terminfo[kdch1]:-"^[[3~"}" delete-char
 
 # Forward word deletion with Ctrl+Delete.
 __bind_key '^[[3;5~' kill-word
 
 # Cycle completion backwards with Shift+Tab.
-__bind_key "${terminfo[kcbt]}" reverse-menu-complete
+__bind_key "${terminfo[kcbt]:-"^[[Z"}" reverse-menu-complete
 
 # Search through history.
 __bind_key '^R' history-incremental-search-backward

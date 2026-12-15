@@ -6,7 +6,7 @@ function title() {
     return 0
   fi
 
-  setopt local_options
+  emulate -L zsh
   setopt no_prompt_subst
 
   local tab_title="$1"
@@ -42,7 +42,20 @@ function __terminal_osc7_cwd() {
     return 0
   fi
 
-  print -rn -- $'\e]7;file://'"$HOST""${PWD// /%20}"$'\e\\'
+  emulate -L zsh
+  setopt no_multibyte
+
+  local cwd="" char
+
+  for char in "${(s::)PWD}"; do
+    if [[ "$char" == [a-zA-Z0-9/._~-] ]]; then
+      cwd+="$char"
+    else
+      printf -v cwd '%s%%%02X' "$cwd" "'$char"
+    fi
+  done
+
+  print -rn -- $'\e]7;file://'"$HOST""$cwd"$'\e\\'
 }
 
 add-zsh-hook precmd __terminal_title_precmd

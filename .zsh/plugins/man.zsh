@@ -12,7 +12,7 @@ function man() {
   local -a environment
 
   # Use 'less' as the pager, if possible.
-  environment+=("PAGER=${commands[less]:-"$PAGER"}")
+  environment+=("MANPAGER=${commands[less]:-${MANPAGER:-$PAGER}}")
   # Disable modern Groff SGR escapes, so LESS_TERMCAP can be used.
   environment+=("GROFF_NO_SGR=1")
 

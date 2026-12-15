@@ -31,7 +31,10 @@ bindkey -M viins '^U' kill-whole-line
 bindkey -M viins '^P' up-history
 bindkey -M viins '^N' down-history
 
-# Use non-beeping Emacs movement.
+# Disable Backspace in normal mode.
+bindkey -M vicmd -r '^?'
+
+# Allow Left/Right arrows to wrap across lines.
 bindkey -M vicmd '^[[D' backward-char
 bindkey -M vicmd '^[OD' backward-char
 bindkey -M vicmd '^[[C' forward-char

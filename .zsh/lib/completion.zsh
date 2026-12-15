@@ -1,5 +1,5 @@
 zmodload -i zsh/complist
-autoload -Uz compinit
+autoload -Uz compinit compaudit
 
 typeset -g ZSH_CACHE="$ZSH/cache"
 typeset -g ZSH_COMPDUMP="$ZSH_CACHE/zcompdump-$ZSH_VERSION"
@@ -106,7 +106,7 @@ zstyle ":completion:*" verbose true
 zstyle ":completion:*:processes" command "ps -U $USER -o pid,command -w -w"
 zstyle ":completion:*:*:kill:*:processes" list-colors '=(#b) #([0-9]#)*=0=01;34'
 
-# Cycle backwards with Shift+Tab and accept next match with Ctrl+O..
+# Cycle backwards with Shift+Tab and accept next match with Ctrl+O.
 bindkey -M menuselect "${terminfo[kcbt]:-"^[[Z"}" reverse-menu-complete
 bindkey -M menuselect '^o' accept-and-infer-next-history
 

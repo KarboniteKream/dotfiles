@@ -1,3 +1,5 @@
+# Disable terminal beeping on errors.
+unsetopt beep
 # Enable advanced pattern matching.
 setopt extended_glob
 # Allow comments in interactive shells.
